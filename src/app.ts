@@ -1,5 +1,6 @@
 import cors from "cors";
 import express, { Request, Response } from "express";
+import { errorHandler, notFoundHandler } from "./middleware/error.middleware";
 
 const app = express();
 
@@ -9,9 +10,12 @@ app.use(express.json());
 app.get("/", (_req: Request, res: Response) => {
     res.status(200).json({
         success: true,
-        message: "EventHive API is running",
+        message: "EventHive API is running on BackEnd server",
         data: null,
     });
 });
+
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 export default app;
