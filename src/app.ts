@@ -21,4 +21,5 @@ app.use("/api/v1/auth", authRoutes);
 app.use(notFoundHandler);
 app.use(errorHandler);
 
+
 export default app;
