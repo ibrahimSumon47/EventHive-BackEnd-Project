@@ -1,6 +1,7 @@
 import cors from "cors";
 import express, { Request, Response } from "express";
 import { errorHandler, notFoundHandler } from "./middleware/error.middleware";
+import { authRoutes } from "./modules/auth/auth.route";
 
 const app = express();
 
@@ -10,10 +11,12 @@ app.use(express.json());
 app.get("/", (_req: Request, res: Response) => {
     res.status(200).json({
         success: true,
-        message: "EventHive API is running on BackEnd server",
+        message: "EventHive API is running",
         data: null,
     });
 });
+
+app.use("/api/v1/auth", authRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
